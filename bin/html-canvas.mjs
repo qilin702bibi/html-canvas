@@ -68,7 +68,7 @@ async function main(args) {
     return process.stdout.write(feedback(board));
   }
   if (opts.action === 'export') {
-    const board = opts.blank ? { name: '原型画布', revision: '', frames: [] } : await createStore(root).read();
+    const board = opts.blank ? { name: '原型畫布', revision: '', frames: [] } : await createStore(root).read();
     const page = await buildPortable(board);
     await writeFile(opts.output, page, { flag: 'wx' });
     return console.log(resolve(opts.output));
@@ -79,7 +79,7 @@ async function main(args) {
     return console.log(running.url);
   }
   if (opts.demo) {
-    root = join(await mkdtemp(join(tmpdir(), 'html-canvas-')), '山岚手记');
+    root = join(await mkdtemp(join(tmpdir(), 'html-canvas-')), '山嵐手記');
     await writeDemo(root);
   }
   if (opts.reuse) {

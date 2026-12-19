@@ -74,7 +74,7 @@ test('the demo can start outside the checkout and an empty export only contains 
 
 test('two running CLI processes cannot both save a change from the same revision', async t => {
   const { dir, launch } = await workspace(t);
-  const root = join(dir, '评审 board');
+  const root = join(dir, '評審 board');
   await mkdir(root);
   await writeFile(join(root, 'A.html'), '<title>Original</title>');
   const urls = [(await launch([root])).url, (await launch([root])).url];

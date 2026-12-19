@@ -7,7 +7,7 @@
 </p>
 <p align="center">
   <a href="https://raw.githubusercontent.com/tt-a1i/html-canvas/main/docs/html-canvas.zip"><strong>Download the offline demo</strong></a> ·
-  <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="README.zh-TW.md">繁體中文</a> ·
   <a href="skills/html-canvas/SKILL.md">Agent Skill</a> ·
   <a href="docs/format.md">File format &amp; API</a> ·
   <a href="LICENSE">MIT</a>
@@ -21,7 +21,7 @@ Extract [the ZIP](https://raw.githubusercontent.com/tt-a1i/html-canvas/main/docs
 
 ![The working board with an original sidebar, three rows of four variants, pink comments and a finished example](docs/sidebar.png)
 
-The sample includes a finished `final.html` to show one possible outcome. On your own board, you or your agent write the next version using the review notes. The viewer is in Simplified Chinese.
+The sample includes a finished `final.html` to show one possible outcome. On your own board, you or your agent write the next version using the review notes. The viewer is in Traditional Chinese (Taiwan). This is a localized fork of [tt-a1i/html-canvas](https://github.com/tt-a1i/html-canvas); the offline demo ZIP and cover images still come from upstream.
 
 The ZIP also includes **Blank.html** for dropping in your own files and **Shanlan.html** for trying the final sidebar in a travel journal. All three work offline without installing anything.
 
@@ -56,7 +56,7 @@ You can also run `node /path/to/html-canvas/bin/html-canvas.mjs` directly.
 
 > Keep `prototypes/base.html`. Make three search variants in `prototypes/01-Search/` as self-contained HTML. Explain the trade-off in each one and open HTML Canvas for review.
 
-**2. Try the variants.** Scroll to zoom and drag the background to pan. Double-click a frame or use **逐张看** to interact. Choose **采纳** (adopt), **弃用** (reject) or **保留** (keep). Click **批注** and pin a note to the exact spot.
+**2. Try the variants.** Scroll to zoom and drag the background to pan. Double-click a frame or use **逐張看** to interact. Choose **採納** (adopt), **棄用** (reject) or **保留** (keep). Click **批註** and pin a note to the exact spot.
 
 **3. Ask for the next version.** The agent can read `.html-canvas/feedback.md` or run the feedback command. Each note includes a file path and a position relative to the preview. The original HTML stays untouched.
 
@@ -99,7 +99,7 @@ html-canvas export ./prototypes --out review.html
 html-canvas feedback returned.html
 ```
 
-A reviewer can open `review.html` in a browser, then use **保存副本** to save and return an edited copy. Offline changes stay in that copy. **复制反馈** copies the decisions and comments into chat without the source code.
+A reviewer can open `review.html` in a browser, then use **儲存副本** to save and return an edited copy. Offline changes stay in that copy. **複製回饋** copies the decisions and comments into chat without the source code.
 
 **Share carefully.** Exports contain all prototype source and comments. Use trusted, self-contained UTF-8 `.html` or `.htm` files with inline CSS, scripts and images. Relative assets, sign-in flows and same-origin storage may fail. The server listens on `127.0.0.1`. Sandboxed previews can run scripts and may still make network requests.
 

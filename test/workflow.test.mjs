@@ -34,12 +34,12 @@ async function eventually(check, timeout = 5000) {
 
 test('write HTML, review a version, read feedback, then add a child without losing the original', async t => {
   const { root, api, board } = await setup(t);
-  const original = '<html><title>初稿</title><button>下单</button></html>';
+  const original = '<html><title>初稿</title><button>下單</button></html>';
   const id = 'cart.html';
   await writeFile(join(root, id), original);
   await eventually(async () => (await board()).frames.length === 1);
   const { revision } = await board();
-  const note = { id: 'pin-1', x: 0.23, y: 0.71, text: '保留价格，简化按钮。' };
+  const note = { id: 'pin-1', x: 0.23, y: 0.71, text: '保留價格，簡化按鈕。' };
   const result = await api('update', { revision, changes: [{ id, status: 'adopt', notes: [note] }] });
   assert.equal(result.status, 200);
   const { stdout } = await run('feedback', root);
@@ -47,10 +47,10 @@ test('write HTML, review a version, read feedback, then add a child without losi
   const parent = await readFile(join(root, id), 'utf8');
   assert.equal(parent, original);
 
-  const group = join(root, '02-下一轮');
+  const group = join(root, '02-下一輪');
   await mkdir(group);
   const draft = join(group, 'B.pending');
-  await writeFile(draft, '<meta name="canvas-parent" content="cart.html"><button>购买</button>');
+  await writeFile(draft, '<meta name="canvas-parent" content="cart.html"><button>購買</button>');
   await rename(draft, join(group, 'B.html'));
   await eventually(async () => (await board()).frames.length === 2);
   const frames = (await board()).frames;
@@ -70,7 +70,7 @@ test('write HTML, review a version, read feedback, then add a child without losi
 
 test('two simultaneous reviewers cannot silently overwrite a decision', async t => {
   const { root, api, board } = await setup(t);
-  const id = '决策.html';
+  const id = '決策.html';
   const response = await api('import', { files: [{ name: id, html: '<p>初稿</p>' }] });
   assert.ok(response.ok);
   const { revision } = await response.json();

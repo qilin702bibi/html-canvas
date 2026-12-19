@@ -105,9 +105,9 @@ iframe { display:block; border:0; }
 <script>
 const zh = new URLSearchParams(location.search).has('zh');
 const fragments = [
-  ['search', 'B', 'Search', '搜索入口'],
-  ['rows', 'B', 'Active row', '选中状态'],
-  ['panel', 'D', 'Floating panel', '浮动侧栏'],
+  ['search', 'B', 'Search', '搜尋入口'],
+  ['rows', 'B', 'Active row', '選中狀態'],
+  ['panel', 'D', 'Floating panel', '浮動側欄'],
 ];
 for (const [i, [id, pick, en, cn]] of fragments.entries()) {
   const node = document.querySelector('#source').content.firstElementChild.cloneNode(true);
@@ -119,9 +119,9 @@ for (const [i, [id, pick, en, cn]] of fragments.entries()) {
   document.body.insertBefore(node, document.querySelector('.wires'));
 }
 if (zh) {
-  document.documentElement.lang = 'zh-CN';
+  document.documentElement.lang = 'zh-Hant-TW';
   for (const [id, text] of Object.entries({
-    options:'种方案', choices:'处取舍', result:'个侧栏', before:'原稿', after:'定稿', annotation:'保留这个快捷键。'
+    options:'種方案', choices:'處取捨', result:'個側欄', before:'原稿', after:'定稿', annotation:'保留這個快捷鍵。'
   })) document.getElementById(id).textContent = text;
 }
 </script>

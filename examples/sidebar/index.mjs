@@ -4,23 +4,23 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 
 const options = [
-  ['01-搜索手记', 208, [
-    ['A · 简洁搜索', '搜索入口和列表对齐，留出更多空间展示常用页面。'],
-    ['B · 常驻快捷键', '输入前就能看到快捷键，鼠标和键盘用户都能快速开始。'],
-    ['C · 底线输入框', '用一条细线划分搜索和列表，减少侧边栏里的色块。'],
-    ['D · 居中搜索', '将搜索做成独立按钮，突出入口，但会打断左侧的阅读动线。'],
+  ['01-搜尋手記', 208, [
+    ['A · 簡潔搜尋', '搜尋入口和列表對齊，留出更多空間展示常用頁面。'],
+    ['B · 常駐快捷鍵', '輸入前就能看到快捷鍵，滑鼠和鍵盤使用者都能快速開始。'],
+    ['C · 底線輸入框', '用一條細線劃分搜尋和列表，減少側邊欄裡的色塊。'],
+    ['D · 居中搜尋', '將搜尋做成獨立按鈕，突出入口，但會打斷左側的閱讀動線。'],
   ]],
-  ['02-列表与图标', 208, [
-    ['A · 左侧标线', '保留一条细线表示当前页，长列表里能快速找回位置。'],
-    ['B · 柔和圆角', '浅绿底色覆盖整行，保留图标和条目数量，便于扫读。'],
-    ['C · 反色选中', '当前页最醒目，其他条目的视觉权重随之降低。'],
-    ['D · 仅强调图标', '只给图标和文字上色，减少重复的视觉分隔。'],
+  ['02-列表與圖示', 208, [
+    ['A · 左側標線', '保留一條細線表示當前頁，長列表裡能快速找回位置。'],
+    ['B · 柔和圓角', '淺綠底色覆蓋整行，保留圖示和條目數量，便於掃讀。'],
+    ['C · 反色選中', '當前頁最醒目，其他條目的視覺權重隨之降低。'],
+    ['D · 僅強調圖示', '只給圖示和文字上色，減少重複的視覺分隔。'],
   ]],
-  ['03-整体侧边栏', 492, [
-    ['A · 暖色纸张', '用米色拉近阅读距离，适合以文字为主的手记。'],
-    ['B · 双栏导航', '工具集中在左侧竖栏，右侧保留手记的完整目录。'],
-    ['C · 无边界列表', '减去卡片外框，把空间留给长标题和多级目录。'],
-    ['D · 浮动面板', '导航浮在浅绿色背景上，底部的山景呼应手记的主题。'],
+  ['03-整體側邊欄', 492, [
+    ['A · 暖色紙張', '用米色拉近閱讀距離，適合以文字為主的手記。'],
+    ['B · 雙欄導航', '工具集中在左側豎欄，右側保留手記的完整目錄。'],
+    ['C · 無邊界列表', '減去卡片外框，把空間留給長標題和多級目錄。'],
+    ['D · 浮動面板', '導航浮在淺綠色背景上，底部的山景呼應手記的主題。'],
   ]],
 ];
 
@@ -46,17 +46,17 @@ function icon(key) {
 }
 
 const pages = [
-  ['book', '全部手记', 4], ['mark', '我的收藏', 2],
+  ['book', '全部手記', 4], ['mark', '我的收藏', 2],
   ['mountain', '山野徒步', 2], ['waves', '海岸公路', 1], ['temple', '古都漫步', 1],
-  ['pages', '上高地的清晨'], ['pages', '向着灯塔的公路'], ['pages', '林间的红屋顶'],
+  ['pages', '上高地的清晨'], ['pages', '向著燈塔的公路'], ['pages', '林間的紅屋頂'],
 ];
 
 function list(group, variant) {
   const entries = group === 1 ? pages.slice(0, 4) : group === 2 ? pages.slice(0, 5) : pages;
   return entries.map(([key, label, count]) => {
     const active = group !== 1 && key === (group === 2 ? 'mountain' : 'book') ? 'aria-current="page"' : '';
-    const heading = group === 1 || group === 2 ? '' : key === 'mountain' ? '<h2>专题</h2>' :
-      label === '上高地的清晨' ? '<h2>最近阅读</h2>' : '';
+    const heading = group === 1 || group === 2 ? '' : key === 'mountain' ? '<h2>專題</h2>' :
+      label === '上高地的清晨' ? '<h2>最近閱讀</h2>' : '';
     const counter = count && !(group === 2 && variant === 3) ? `<small>${count}</small>` : '';
     return `${heading}<button class="row" ${active}>${icon(key)}${label}${counter}</button>`;
   }).join('\n');
@@ -132,13 +132,13 @@ if (search) {
 `;
 
 function page(group, variant, title, height, description, ridge) {
-  const header = `<header><span class="logo">${icon('mountain')}</span>山岚手记 ${icon('arrow')}${icon('panel')}</header>`;
+  const header = `<header><span class="logo">${icon('mountain')}</span>山嵐手記 ${icon('arrow')}${icon('panel')}</header>`;
   const hint = group === 1 && variant === 1 || group === 3 ? '<kbd>⌘ K</kbd>' : '';
-  const search = `<label>${icon('search')}<input type="search" placeholder="搜索手记" aria-label="搜索手记">${hint}</label>`;
+  const search = `<label>${icon('search')}<input type="search" placeholder="搜尋手記" aria-label="搜尋手記">${hint}</label>`;
   const rail = group === 3 && variant === 1
     ? `<aside>${['grid', 'home', 'inbox', 'star', 'clock'].map(icon).join('')}</aside>` : '';
   return `<!doctype html>
-<html lang="zh-CN">
+<html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
 <title>${title}</title>
@@ -159,7 +159,7 @@ ${rail}
 ${group === 0 || group === 3 ? header : ''}
 ${group !== 2 ? search : ''}
 ${list(group, variant)}
-<p id="empty" hidden>没有匹配的手记</p>
+<p id="empty" hidden>沒有匹配的手記</p>
 ${group === 3 && variant === 3 ? '<img class="ridge" src="' + ridge + '" alt="">' : ''}
 </main>
 <script>${interactions}</script>
@@ -190,9 +190,9 @@ export async function writeDemo(root) {
     await writeFile(path, text, { flag: 'wx' });
   }
   const ridge = await asset('ridge.svg', 'svg+xml');
-  await save('base.html', page(0, 0, '侧栏初稿', 620, '保留原稿，单独比较搜索、选中态和侧栏布局。'));
+  await save('base.html', page(0, 0, '側欄初稿', 620, '保留原稿，單獨比較搜尋、選中態和側欄佈局。'));
   const frames = {
-    'base.html': { notes: [{ id: 'scope', text: '搜索有点难找。先改搜索，再看列表和侧栏。', x: 0.12, y: 0.12 }] },
+    'base.html': { notes: [{ id: 'scope', text: '搜尋有點難找。先改搜尋，再看列表和側欄。', x: 0.12, y: 0.12 }] },
   };
   for (const [i, [group, height, variants]] of options.entries()) {
     for (const [j, [title, description]] of variants.entries()) {
@@ -200,8 +200,8 @@ export async function writeDemo(root) {
       await save(id, page(i + 1, j, title, height, description, ridge));
       if (j === [1, 1, 3][i]) frames[id] = { status: 'adopt' };
       if (i === 0 && j === 3) frames[id] = { status: 'reject' };
-      if (i === 0 && j === 1) frames[id].notes = [{ id: 'key', text: '保留 ⌘ K，方便随时搜索。', x: 0.85, y: 0.15 }];
-      if (i === 2 && j === 3) frames[id].notes = [{ id: 'combine', text: '用第二组的浅绿选中行，保留浮动面板。', x: 0.74, y: 0.59 }];
+      if (i === 0 && j === 1) frames[id].notes = [{ id: 'key', text: '保留 ⌘ K，方便隨時搜尋。', x: 0.85, y: 0.15 }];
+      if (i === 2 && j === 3) frames[id].notes = [{ id: 'combine', text: '用第二組的淺綠選中行，保留浮動面板。', x: 0.74, y: 0.59 }];
     }
   }
   // The three chosen components lead to a full page beside the comparison grid.

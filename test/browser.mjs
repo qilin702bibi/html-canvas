@@ -45,7 +45,7 @@ async function visibleFrames(page, count) {
 
 async function exportPage(page, path) {
   const downloaded = page.waitForEvent('download');
-  await page.getByRole('button', { name: /导出/ }).first().click();
+  await page.getByRole('button', { name: /匯出/ }).first().click();
   await (await downloaded).saveAs(path);
   return readPortable(await readFile(path, 'utf8'));
 }
@@ -93,7 +93,7 @@ test('the final journal works inside an exported board with the network off', as
   assert.equal(await journal.locator('#posts .entry').count(), 1);
   await journal.locator('#posts [data-open="coast"]').click();
   await journal.locator('#story p').first().waitFor();
-  assert.match(await journal.locator('#story').innerText(), /灯塔/);
+  assert.match(await journal.locator('#story').innerText(), /燈塔/);
   await journal.locator('#save [data-save="coast"]').click();
   await journal.locator('#back').click();
   await journal.locator('[data-group="saved"]').click();
@@ -101,7 +101,7 @@ test('the final journal works inside an exported board with the network off', as
   await journal.getByRole('button', { name: '列表', exact: true }).click();
   assert.equal(await journal.locator('#posts.list [data-save="coast"]').getAttribute('aria-pressed'), 'true');
   await page.locator('#viewer-prev').click();
-  await page.locator('[data-id="03-整体侧边栏/D.html"].is-live').waitFor();
+  await page.locator('[data-id="03-整體側邊欄/D.html"].is-live').waitFor();
   await page.locator('#viewer-next').click();
   await search.press('Escape');
   await page.locator('#viewer').waitFor({ state: 'hidden' });
@@ -152,12 +152,12 @@ test('decisions, comments and manual layout survive reload; cancelling a draft n
   await frame.locator('.chip-note').click();
   await frame.locator('.frame-view').click();
   const input = page.locator('#note-input');
-  await input.fill('取消这个草稿');
+  await input.fill('取消這個草稿');
   await input.press('Escape');
   await frame.locator('.chip-note').click();
   const box = await frame.locator('.frame-view').boundingBox();
   await page.mouse.click(box.x + box.width * 0.25, box.y + box.height * 0.6);
-  const note = '保留蓝色，位置不变';
+  const note = '保留藍色，位置不變';
   await input.fill(note);
   const posted = apiSave(page);
   await page.locator('#note-save').click();
@@ -181,15 +181,15 @@ test('decisions, comments and manual layout survive reload; cancelling a draft n
   await visibleFrames(page, 1);
   assert.equal(await frame.locator('.chip-adopt').getAttribute('aria-pressed'), 'true');
   await frame.locator('.pin').click();
-  await frame.getByRole('button', { name: '编辑' }).click();
-  await input.fill('改成红色');
+  await frame.getByRole('button', { name: '編輯' }).click();
+  await input.fill('改成紅色');
   const edited = apiSave(page);
   await input.press('Enter');
   await edited;
-  assert.equal((await fetchBoard()).frames[0].notes[0].text, '改成红色');
+  assert.equal((await fetchBoard()).frames[0].notes[0].text, '改成紅色');
   await frame.locator('.note-text').click();
   const deleted = apiSave(page);
-  await frame.getByRole('button', { name: '删除' }).click();
+  await frame.getByRole('button', { name: '刪除' }).click();
   await deleted;
   const reset = apiSave(page);
   await page.locator('#tool-reset').click();
@@ -207,7 +207,7 @@ test('a note dragged while another save lands keeps its new coordinates', async 
   const seed = await fetchBoard();
   const seeded = await fetch(new URL('/api/update', page.url()), {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ revision: seed.revision, changes: [{ id: 'A.html', notes: [{ id: 'pin-1', x: 0.2, y: 0.2, text: '移动我' }] }] })
+    body: JSON.stringify({ revision: seed.revision, changes: [{ id: 'A.html', notes: [{ id: 'pin-1', x: 0.2, y: 0.2, text: '移動我' }] }] })
   });
   assert.equal(seeded.status, 200);
   await page.reload();
@@ -354,13 +354,13 @@ test('small-screen review lets a reader choose a version and return a pinned com
   await phone.tap('#viewer-actions [data-status=adopt]');
   await phone.tap('#viewer-note');
   await phone.locator('.is-live .frame-view').tap();
-  await phone.fill('#note-input', '手机上把搜索按钮放大');
+  await phone.fill('#note-input', '手機上把搜尋按鈕放大');
   await phone.tap('#note-save');
   await phone.tap('#viewer-back');
   const data = await exportPage(phone, join(dir, 'returned.html'));
-  const choice = data.frames.find(f => f.id === '01-搜索手记/A.html');
+  const choice = data.frames.find(f => f.id === '01-搜尋手記/A.html');
   assert.equal(choice.status, 'adopt');
-  assert.equal(choice.notes[0].text, '手机上把搜索按钮放大');
+  assert.equal(choice.notes[0].text, '手機上把搜尋按鈕放大');
   await phone.close();
 });
 
@@ -382,7 +382,7 @@ test('an offline blank board accepts files and returns plain feedback even witho
   await page.locator('.chip-adopt').first().click();
   await page.locator('.chip-note').first().click();
   await page.locator('.frame-view').first().click();
-  await page.fill('#note-input', '让标题更明显');
+  await page.fill('#note-input', '讓標題更明顯');
   await page.click('#note-save');
   await page.evaluate(() => {
     Object.defineProperty(navigator, 'clipboard', {
@@ -391,9 +391,9 @@ test('an offline blank board accepts files and returns plain feedback even witho
   });
   await page.click('#copy-feedback');
   const text = await page.evaluate(() => window.__copied);
-  assert.match(text, /采纳 · A.html/);
+  assert.match(text, /採納 · A.html/);
   assert.match(text, /保留 · B.html/);
-  assert.match(text, /从左 50%，从上 50%.*让标题更明显/);
+  assert.match(text, /從左 50%，從上 50%.*讓標題更明顯/);
   assert.doesNotMatch(text, /Internal title|Do not copy/);
   await page.evaluate(() => {
     navigator.clipboard.writeText = async () => { throw new Error('blocked'); };
@@ -407,7 +407,7 @@ test('an offline blank board accepts files and returns plain feedback even witho
   await page.click('#strip-mode');
   const output = join(dir, 'returned.html');
   await (await download).saveAs(output);
-  assert.equal(readPortable(await readFile(output, 'utf8')).frames[0].notes[0].text, '让标题更明显');
+  assert.equal(readPortable(await readFile(output, 'utf8')).frames[0].notes[0].text, '讓標題更明顯');
   assert.ok(await page.locator('#strip-mode').isDisabled());
 });
 
@@ -452,7 +452,7 @@ test('notes toggle hides sticky bubbles while keeping pins visible, and clicking
   for (const note of await notes.all()) assert.equal(await note.isVisible(), false);
   for (const pin of await pins.all()) assert.equal(await pin.isVisible(), true);
 
-  const targetFrame = page.locator('[data-id="01-搜索手记/B.html"]');
+  const targetFrame = page.locator('[data-id="01-搜尋手記/B.html"]');
   await targetFrame.locator('.pin').click();
   assert.equal(await page.locator('#tool-notes').getAttribute('aria-pressed'), 'false');
   assert.equal(await targetFrame.locator('.note').isVisible(), true);
@@ -465,10 +465,10 @@ test('Escape handled inside a prototype closes its modal before exiting the view
 <html>
 <head><title>Modal Demo</title></head>
 <body>
-  <button id="open" type="button">打开弹窗</button>
+  <button id="open" type="button">開啟彈窗</button>
   <div id="modal" hidden>
-    <p>内部弹窗</p>
-    <button id="close" type="button">关闭</button>
+    <p>內部彈窗</p>
+    <button id="close" type="button">關閉</button>
   </div>
   <script>
     const open = document.getElementById('open');

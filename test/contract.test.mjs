@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { parseFrame, isPortable, marker } from '../lib/frame.mjs';
 
 test('plain HTML needs no manifest or project setup', () => {
-  const frame = parseFrame('首页 A.html', '<button>start</button>');
-  assert.equal(frame.title,'首页 A');
+  const frame = parseFrame('首頁 A.html', '<button>start</button>');
+  assert.equal(frame.title,'首頁 A');
   assert.equal(frame.group,'');
   assert.equal(frame.status,'keep');
   assert.equal(frame.width,1280);
@@ -73,8 +73,8 @@ test('canvas-parent supports multiple deduplicated parents and feedback lists al
   assert.equal(frame.parent, 'a.html');
   assert.deepEqual(frame.parents, ['a.html', 'b.html', 'c.html']);
   const md = feedback({ name: 'Merge', frames: [frame, { id: 'legacy.html', title: 'Legacy', status: 'keep', parent: 'old.html', notes: [] }] });
-  assert.match(md, /基于 a\.html, b\.html, c\.html/);
-  assert.match(md, /基于 old\.html/);
+  assert.match(md, /基於 a\.html, b\.html, c\.html/);
+  assert.match(md, /基於 old\.html/);
 });
 
 test('portable export escapes U+2028/U+2029 and readPortable accepts snapshots without parents', async () => {

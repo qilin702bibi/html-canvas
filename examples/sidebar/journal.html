@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>山岚手记 · 定稿</title>
+<title>山嵐手記 · 定稿</title>
 <meta name="canvas-width" content="1180">
 <meta name="canvas-height" content="780">
-<meta name="canvas-parent" content="01-搜索手记/B.html, 02-列表与图标/B.html, 03-整体侧边栏/D.html">
-<meta name="canvas-description" content="合并 ①B 的快捷键、②B 的浅绿选中态和 ③D 的浮动面板。双击打开手记。">
+<meta name="canvas-parent" content="01-搜尋手記/B.html, 02-列表與圖示/B.html, 03-整體側邊欄/D.html">
+<meta name="canvas-description" content="合併 ①B 的快捷鍵、②B 的淺綠選中態和 ③D 的浮動面板。雙擊開啟手記。">
 <style>
 :root {
   --pine:#1c503e; --hint:#778078; --ink:#222c26; --line:#e3e7e1; --tint:#dceee3;
@@ -155,21 +155,21 @@ main { min-width:0; padding:0 0 12px; }
 <div id="app">
   <aside id="nav">
     <div class="brand">
-      <span class="logo"><svg><use href="#i-logo"/></svg></span>山岚手记
-      <button id="hide-nav" class="icon" aria-label="收起侧栏"><svg><use href="#i-panel"/></svg></button>
+      <span class="logo"><svg><use href="#i-logo"/></svg></span>山嵐手記
+      <button id="hide-nav" class="icon" aria-label="收起側欄"><svg><use href="#i-panel"/></svg></button>
     </div>
     <label class="search"><svg><use href="#i-search"/></svg>
-      <input type="search" aria-label="搜索手记" placeholder="搜索手记" autocomplete="off"><kbd>⌘ K</kbd>
+      <input type="search" aria-label="搜尋手記" placeholder="搜尋手記" autocomplete="off"><kbd>⌘ K</kbd>
     </label>
-    <nav aria-label="手记分类">
-      <button class="row" data-group="all" aria-current="page"><svg><use href="#i-book"/></svg><span>全部手记</span><small></small></button>
+    <nav aria-label="手記分類">
+      <button class="row" data-group="all" aria-current="page"><svg><use href="#i-book"/></svg><span>全部手記</span><small></small></button>
       <button class="row" data-group="saved"><svg><use href="#i-mark"/></svg><span>我的收藏</span><small></small></button>
-      <h2>专题</h2>
+      <h2>專題</h2>
       <button class="row" data-group="mountain"><svg><use href="#i-mountain"/></svg><span>山野徒步</span><small></small></button>
       <button class="row" data-group="coast"><svg><use href="#i-waves"/></svg><span>海岸公路</span><small></small></button>
       <button class="row" data-group="city"><svg><use href="#i-house"/></svg><span>古都漫步</span><small></small></button>
     </nav>
-    <h2>最近阅读</h2>
+    <h2>最近閱讀</h2>
     <div id="recent"></div>
     <div class="landscape" aria-hidden="true">
       <img src="ridge.svg" alt="">
@@ -177,8 +177,8 @@ main { min-width:0; padding:0 0 12px; }
   </aside>
   <main>
     <div class="top">
-      <button class="icon" id="show-nav" aria-label="展开侧栏"><svg><use href="#i-panel"/></svg></button>
-      <span><svg><use href="#i-book"/></svg>我的空间</span>
+      <button class="icon" id="show-nav" aria-label="展開側欄"><svg><use href="#i-panel"/></svg></button>
+      <span><svg><use href="#i-book"/></svg>我的空間</span>
       <svg class="trail"><use href="#i-next"/></svg><strong id="current"></strong>
       <span class="issue">FIELD NOTES</span>
     </div>
@@ -186,16 +186,16 @@ main { min-width:0; padding:0 0 12px; }
     <section id="gallery">
       <div class="toolbar">
         <h2 id="heading"></h2>
-        <div class="switch" role="group" aria-label="浏览方式">
-          <button class="icon" aria-label="网格" aria-pressed="true"><svg><use href="#i-tiles"/></svg></button>
+        <div class="switch" role="group" aria-label="瀏覽方式">
+          <button class="icon" aria-label="網格" aria-pressed="true"><svg><use href="#i-tiles"/></svg></button>
           <button class="icon" aria-label="列表" aria-pressed="false"><svg><use href="#i-list"/></svg></button>
         </div>
       </div>
       <div class="grid" id="posts"></div>
-      <div id="empty" hidden><p></p><button>查看全部手记</button></div>
+      <div id="empty" hidden><p></p><button>檢視全部手記</button></div>
     </section>
     <article class="reader" hidden>
-      <header><button id="back"><svg><use href="#i-back"/></svg>返回手记</button><div id="save"></div></header>
+      <header><button id="back"><svg><use href="#i-back"/></svg>返回手記</button><div id="save"></div></header>
       <div id="story"></div>
     </article>
   </main>
@@ -204,27 +204,27 @@ main { min-width:0; padding:0 0 12px; }
 const notes = [
   {
     id:'azusa', group:'mountain', photo:'photos/azusa.webp', title:'上高地的清晨', date:'11.04',
-    place:'长野 · 上高地', slug:'KAMIKOCHI', alt:'梓川上空的一线晨雾，远处日光照亮了山巅',
-    text:['六点十五分，河童桥上只有两个人。一个人把三脚架架在桥头，另一个人靠在栏杆上，把手里的咖啡捂得很紧。',
-      '梓川的水是蓝绿色的。第一束光落在穗高连峰，接着是对岸的落叶松。等我想起要拍照的时候，桥下的雾已经散了。']
+    place:'長野 · 上高地', slug:'KAMIKOCHI', alt:'梓川上空的一線晨霧，遠處日光照亮了山巔',
+    text:['六點十五分，河童橋上只有兩個人。一個人把三腳架架在橋頭，另一個人靠在欄杆上，把手裡的咖啡捂得很緊。',
+      '梓川的水是藍綠色的。第一束光落在穗高連峰，接著是對岸的落葉松。等我想起要拍照的時候，橋下的霧已經散了。']
   },
   {
-    id:'cabin', group:'mountain', photo:'photos/cabin.webp', title:'林间的红屋顶', date:'10.16',
-    place:'长野 · 八岳', slug:'YATSUGATAKE', alt:'针叶林里被阳光照亮的红顶木屋',
-    text:['在林子里走了三个多小时，先看见的是一角红色。顺着木栈道往前，才一点点看清山屋的轮廓。',
-      '门廊下的长凳还湿着。我把背包放在脚边，听屋里的水壶一点一点烧开。']
+    id:'cabin', group:'mountain', photo:'photos/cabin.webp', title:'林間的紅屋頂', date:'10.16',
+    place:'長野 · 八嶽', slug:'YATSUGATAKE', alt:'針葉林裡被陽光照亮的紅頂木屋',
+    text:['在林子裡走了三個多小時，先看見的是一角紅色。順著木棧道往前，才一點點看清山屋的輪廓。',
+      '門廊下的長凳還溼著。我把揹包放在腳邊，聽屋裡的水壺一點一點燒開。']
   },
   {
-    id:'coast', group:'coast', photo:'photos/coast.webp', title:'向着灯塔的公路', date:'09.23',
-    place:'静冈 · 伊豆', slug:'IZU', alt:'海岬上孤独的白色灯塔与蓝色海岸线',
-    text:['离开公路，沿岬角的小路走下去。两侧都是齐腰高的草，风从海上来，吹出一层层金色的浪。',
-      '灯塔比想象中小。坐在它的影子里，正好能看见一艘渔船慢慢绕过礁石。']
+    id:'coast', group:'coast', photo:'photos/coast.webp', title:'向著燈塔的公路', date:'09.23',
+    place:'靜岡 · 伊豆', slug:'IZU', alt:'海岬上孤獨的白色燈塔與藍色海岸線',
+    text:['離開公路，沿岬角的小路走下去。兩側都是齊腰高的草，風從海上來，吹出一層層金色的浪。',
+      '燈塔比想象中小。坐在它的影子裡，正好能看見一艘漁船慢慢繞過礁石。']
   },
   {
-    id:'autumn', group:'city', photo:'photos/autumn.webp', title:'京都庭院，秋日午后', date:'11.21',
-    place:'京都 · 东山', slug:'HIGASHIYAMA', alt:'枫叶和青苔之间的木门',
-    text:['午后的雨停了。东山的小巷里，石板路上还积着薄薄一层水。走过一扇半开的木门，有人正把门前的叶子扫成小堆。',
-      '风又吹来几片，落在青苔上。那个人收起了扫帚。']
+    id:'autumn', group:'city', photo:'photos/autumn.webp', title:'京都庭院，秋日午後', date:'11.21',
+    place:'京都 · 東山', slug:'HIGASHIYAMA', alt:'楓葉和青苔之間的木門',
+    text:['午後的雨停了。東山的小巷裡，石板路上還積著薄薄一層水。走過一扇半開的木門，有人正把門前的葉子掃成小堆。',
+      '風又吹來幾片，落在青苔上。那個人收起了掃帚。']
   }
 ];
 const $ = selector => document.querySelector(selector);
@@ -260,7 +260,7 @@ function cover(note) {
 function render() {
   const query = search.value.trim().toLowerCase();
   const category = rows.find(row => row.dataset.group === group).querySelector('span').textContent;
-  $('#current').textContent = article ? article.title : query ? '搜索结果' : category;
+  $('#current').textContent = article ? article.title : query ? '搜尋結果' : category;
   for (const row of rows) {
     if (row.dataset.group === group && !query) row.setAttribute('aria-current', 'page');
     else row.removeAttribute('aria-current');
@@ -279,7 +279,7 @@ function render() {
   }
   const list = notes.filter(n => n !== featured && (query ?
     [n.title,n.place,n.slug,...n.text].join(' ').toLowerCase().includes(query) : belongs(n,group)));
-  $('#heading').textContent = featured ? '更多手记' : query ? '搜索结果' : category;
+  $('#heading').textContent = featured ? '更多手記' : query ? '搜尋結果' : category;
   $('#posts').innerHTML = list.map(n => `<article class="entry">
     <button class="open-post" data-open="${n.id}">
       <span class="picture"><img src="${n.photo}" alt="${n.alt}"></span>
@@ -287,7 +287,7 @@ function render() {
     </button>${bookmark(n)}
   </article>`).join('');
   $('#empty').hidden = !!list.length;
-  $('#empty p').textContent = query ? '没有找到匹配的手记' : '这里还没有收藏的手记';
+  $('#empty p').textContent = query ? '沒有找到匹配的手記' : '這裡還沒有收藏的手記';
 }
 function choose(key) {
   article = null;

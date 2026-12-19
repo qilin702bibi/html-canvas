@@ -39,7 +39,7 @@ function frame(id, extra = {}) {
   return Object.assign({
     id, title: id, group: id.includes('/') ? id.slice(0, id.lastIndexOf('/')) : '',
     html: '<!doctype html><p>' + id + '</p>', width: 1280, height: 800,
-    parent: null, description: '一句话理由', status: 'keep', x: null, y: null, notes: []
+    parent: null, description: '一句話理由', status: 'keep', x: null, y: null, notes: []
   }, extra);
 }
 
@@ -80,8 +80,8 @@ it('display size keeps small frames native and scales ordinary pages', () => {
 
 it('group titles drop numeric prefixes', () => {
   assert.deepEqual(api.splitGroup('01-Search'), { number: 1, title: 'Search' });
-  assert.deepEqual(api.splitGroup('02_列表与图标'), { number: 2, title: '列表与图标' });
-  assert.deepEqual(api.splitGroup('3 侧边栏'), { number: 3, title: '侧边栏' });
+  assert.deepEqual(api.splitGroup('02_列表與圖示'), { number: 2, title: '列表與圖示' });
+  assert.deepEqual(api.splitGroup('3 側邊欄'), { number: 3, title: '側邊欄' });
   assert.deepEqual(api.splitGroup('plain'), { number: null, title: 'plain' });
   assert.deepEqual(api.splitGroup(''), { number: null, title: '' });
 });
@@ -101,7 +101,7 @@ it('the bundled demo lays out without overlap', async t => {
     if (!groups.has(f.group)) groups.set(f.group, []);
     groups.get(f.group).push(f);
   }
-  assert.deepEqual([...groups.keys()], ['01-搜索手记', '02-列表与图标', '03-整体侧边栏']);
+  assert.deepEqual([...groups.keys()], ['01-搜尋手記', '02-列表與圖示', '03-整體側邊欄']);
   assert.deepEqual([...groups.values()].map(g => g.length), [4, 4, 4]);
   assert.deepEqual([...groups.values()].map(g => g[0].height), [208, 208, 492]);
   for (const f of board.frames) {
@@ -114,7 +114,7 @@ it('the bundled demo lays out without overlap', async t => {
 
   const L = api.computeLayout(board.frames);
   assertNoOverlap(L);
-  assert.deepEqual(L.heads.map(h => [h.number, h.title]), [[1, '搜索手记'], [2, '列表与图标'], [3, '整体侧边栏']]);
+  assert.deepEqual(L.heads.map(h => [h.number, h.title]), [[1, '搜尋手記'], [2, '列表與圖示'], [3, '整體側邊欄']]);
   assert.equal(L.items.filter(i => i.anchorId).length, 1);
   const baseBox = L.byId.get('base.html');
   assert.equal(baseBox.x, C.PAD);
@@ -126,7 +126,7 @@ it('the bundled demo lays out without overlap', async t => {
   assert.equal(rawFinal.x, null);
   assert.equal(rawFinal.y, null);
   const final = L.byId.get('final.html');
-  const finalParents = ['01-搜索手记/B.html', '02-列表与图标/B.html', '03-整体侧边栏/D.html'];
+  const finalParents = ['01-搜尋手記/B.html', '02-列表與圖示/B.html', '03-整體側邊欄/D.html'];
   assert.deepEqual(final.parentIds, finalParents);
   assert.equal(final.depth, 2);
   assert.deepEqual([final.nw, final.nh], [1180, 780]);
@@ -284,7 +284,7 @@ it('a conflict blocks overwriting until the reviewer explicitly chooses their ow
       revision = 'r2';
       return { name: 'T', revision, frames: local.frames.map(f => ({ ...f, ...payload.changes.find(c => c.id === f.id) })) };
     },
-    reload: async () => ({ name: 'T', revision: 'r2', frames: [frame('a.html', { description: '别人改的' }), frame('b.html')] }),
+    reload: async () => ({ name: 'T', revision: 'r2', frames: [frame('a.html', { description: '別人改的' }), frame('b.html')] }),
     apply: board => {
       local = board;
       revision = board.revision;
@@ -310,7 +310,7 @@ it('a conflict blocks overwriting until the reviewer explicitly chooses their ow
   assert.equal(calls[0].revision, 'r1');
   assert.equal(calls[1].revision, 'r2', 'retry uses the reloaded revision');
   assert.equal(local.frames[0].status, 'adopt');
-  assert.equal(local.frames[0].description, '别人改的', 'other edits are kept');
+  assert.equal(local.frames[0].description, '別人改的', 'other edits are kept');
   assert.equal(saver.isBusy(), false);
   assert.equal(errors.length, 0);
 });
@@ -352,16 +352,16 @@ it('frames and notes are normalized defensively', () => {
 it('multi-parent convergence lays out in a right column with spread entry arrows', () => {
   const frames = [frame('base.html', { width: 320, height: 620 })];
   const groups = [
-    ['01-搜索手记', 208],
-    ['02-列表与图标', 208],
-    ['03-整体侧边栏', 492]
+    ['01-搜尋手記', 208],
+    ['02-列表與圖示', 208],
+    ['03-整體側邊欄', 492]
   ];
   for (const [g, h] of groups) {
     for (const v of ['A', 'B', 'C', 'D']) {
       frames.push(frame(g + '/' + v + '.html', { parent: 'base.html', width: 340, height: h }));
     }
   }
-  const parents = ['01-搜索手记/B.html', '02-列表与图标/B.html', '03-整体侧边栏/D.html'];
+  const parents = ['01-搜尋手記/B.html', '02-列表與圖示/B.html', '03-整體側邊欄/D.html'];
   frames.push(frame('final.html', {
     parents,
     width: 1180,
@@ -469,7 +469,7 @@ it('injectEscapeScript places guard script before the last closing tag', () => {
 
 it('offline import enforces UTF-8 byte limits per file and per board', () => {
   assert.equal(api.utf8Bytes('abc'), 3);
-  assert.equal(api.utf8Bytes('画布'), 6);
+  assert.equal(api.utf8Bytes('畫布'), 6);
   const oneMiB = 'a'.repeat(1024 * 1024);
   const res1 = api.validateImportSizes([], [
     { name: 'ok.html', html: oneMiB.repeat(8) },

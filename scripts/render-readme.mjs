@@ -12,7 +12,7 @@ import { createStore } from '../lib/store.mjs';
 
 const project = fileURLToPath(new URL('../', import.meta.url));
 const temporary = await mkdtemp(join(tmpdir(), 'html-canvas-docs-'));
-const folder = join(temporary, '山岚手记');
+const folder = join(temporary, '山嵐手記');
 // Match Chrome's native screen scale to Playwright's viewport scale. Otherwise
 // some headless builds lay out sandboxed srcdoc frames at half their CSS size.
 const scale = 2;
@@ -66,7 +66,7 @@ async function cover(board, lang) {
 
 async function offlinePack(board) {
   const files = ['HTML-Canvas.html', 'Blank.html', 'Shanlan.html', 'LICENSE'];
-  const blank = { name: '原型画布', revision: '', frames: [] };
+  const blank = { name: '原型畫布', revision: '', frames: [] };
   await writeFile(join(temporary, files[0]), await buildPortable(board));
   await writeFile(join(temporary, files[1]), await buildPortable(blank));
   await copyFile(join(folder, 'final.html'), join(temporary, files[2]));

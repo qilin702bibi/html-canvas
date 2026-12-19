@@ -766,13 +766,13 @@
 
   // A pasteable review should identify the files, never include their code.
   function reviewText(board) {
-    const labels = { adopt: '采纳', reject: '弃用', keep: '保留' };
-    const lines = [board.name + ' · 评审反馈'];
+    const labels = { adopt: '採納', reject: '棄用', keep: '保留' };
+    const lines = [board.name + ' · 評審回饋'];
     for (const frame of board.frames) {
       lines.push(labels[frame.status] + ' · ' + frame.id);
       for (const note of frame.notes) {
         const x = Math.round(note.x * 100), y = Math.round(note.y * 100);
-        lines.push('  - 从左 ' + x + '%，从上 ' + y + '%　' + note.text.replace(/\r?\n/g, '\n    '));
+        lines.push('  - 從左 ' + x + '%，從上 ' + y + '%　' + note.text.replace(/\r?\n/g, '\n    '));
       }
     }
     return lines.join('\n');
@@ -819,7 +819,7 @@
   var STANDALONE = typeof global.__CANVAS__ === 'object' && global.__CANVAS__ !== null &&
     Array.isArray(global.__CANVAS__.frames);
   var state = {
-    board: { name: '画布', revision: '', frames: [] },
+    board: { name: '畫布', revision: '', frames: [] },
     boxes: new Map(),
     layout: null,
     camera: { x: 0, y: 0, scale: 1 },
@@ -862,7 +862,7 @@
         var j = JSON.parse(text);
         if (j && j.error) return String(j.error);
       } catch (e) { /* not JSON */ }
-      return '请求失败（' + res.status + '）';
+      return '請求失敗（' + res.status + '）';
     });
   }
   function apiBoard(fresh) {
@@ -908,8 +908,8 @@
       const dialog = $('conflict');
       const removed = Array.from(saver.dirty.keys()).some(id => !latest.frames.some(f => f.id === id));
       $('conflict-text').textContent = removed
-        ? '有方案已移出目录，无法保存本次修改。请重新加载最新画布。'
-        : '你编辑时，原型或评审结果发生了变化。保留本次修改会覆盖同一处的最新内容。';
+        ? '有方案已移出目錄，無法儲存本次修改。請重新載入最新畫布。'
+        : '你編輯時，原型或評審結果發生了變化。保留本次修改會覆蓋同一處的最新內容。';
       $('conflict-local').textContent = '保留本次修改';
       $('conflict-local').hidden = removed;
       $('conflict-local').onclick = function () {
@@ -921,7 +921,7 @@
     },
     onError: function (err) {
       setConn('offline');
-      showBanner('保存未成功：' + (err && err.message ? err.message : '网络错误'), '重试', function () {
+      showBanner('儲存未成功：' + (err && err.message ? err.message : '網路錯誤'), '重試', function () {
         hideBanner();
         saver.flush();
       });
@@ -1001,7 +1001,7 @@
       frames.push(f);
     });
     state.board = {
-      name: String(board.name == null || board.name === '' ? '画布' : board.name),
+      name: String(board.name == null || board.name === '' ? '畫布' : board.name),
       revision: board.revision == null ? '' : String(board.revision),
       frames: frames
     };
@@ -1044,7 +1044,7 @@
 
   function render() {
     if (!state.layout) return;
-    d.title = (state.board.name || '画布') + ' · HTML 画布';
+    d.title = (state.board.name || '畫布') + ' · HTML 畫布';
     renderStrip();
     renderMode();
     renderHeads();
@@ -1057,12 +1057,12 @@
   }
 
   function renderStrip() {
-    $('strip-name').textContent = state.board.name || '画布';
+    $('strip-name').textContent = state.board.name || '畫布';
     var counts = { adopt: 0, reject: 0, keep: 0 };
     state.board.frames.forEach(function (f) { counts[f.status] = (counts[f.status] || 0) + 1; });
     var host = $('strip-counts');
     host.textContent = '';
-    [['adopt', '采纳'], ['reject', '弃用'], ['keep', '保留']].forEach(function (pair) {
+    [['adopt', '採納'], ['reject', '棄用'], ['keep', '保留']].forEach(function (pair) {
       var wrap = el('span', 'count count-' + pair[0]);
       wrap.appendChild(el('i', 'dot'));
       wrap.appendChild(el('span', null, pair[1] + ' ' + counts[pair[0]]));
@@ -1073,10 +1073,10 @@
   function renderMode() {
     var chip = $('strip-mode');
     var text = '';
-    if (STANDALONE) text = state.unexported ? '保存副本 ↓' : '离线';
+    if (STANDALONE) text = state.unexported ? '儲存副本 ↓' : '離線';
     chip.disabled = !state.unexported;
-    chip.title = STANDALONE ? '离线编辑后，请导出新文件保存修改' : '';
-    if (!STANDALONE && state.conn === 'offline') text = '连接中断 · 重试中';
+    chip.title = STANDALONE ? '離線編輯後，請匯出新檔案儲存修改' : '';
+    if (!STANDALONE && state.conn === 'offline') text = '連線中斷 · 重試中';
     chip.textContent = text;
     chip.hidden = text === '';
   }
@@ -1087,7 +1087,7 @@
       var node = el('div', 'head');
       node.style.left = h.x + 'px';
       node.style.top = h.y + 'px';
-      node.title = '聚焦此分组';
+      node.title = '聚焦此分組';
       node.appendChild(el('span', 'head-num', String(h.number)));
       node.appendChild(el('span', 'head-title', h.title));
       node.addEventListener('click', function () { focusBand(h.band); });
@@ -1100,11 +1100,11 @@
     root.dataset.id = f.id;
     var bar = el('header', 'frame-bar');
     var title = el('span', 'frame-title');
-    var badge = el('span', 'frame-badge', '基准');
+    var badge = el('span', 'frame-badge', '基準');
     badge.hidden = true;
     var actions = el('div', 'frame-actions');
     var btns = {};
-    [['adopt', '采纳', '采纳此版本'], ['reject', '弃用', '弃用此版本'], ['keep', '保留', '暂不决定']].forEach(function (spec) {
+    [['adopt', '採納', '採納此版本'], ['reject', '棄用', '棄用此版本'], ['keep', '保留', '暫不決定']].forEach(function (spec) {
       var b = el('button', 'chip chip-' + spec[0], spec[1]);
       b.type = 'button';
       b.dataset.tip = spec[2];
@@ -1112,9 +1112,9 @@
       btns[spec[0]] = b;
       actions.appendChild(b);
     });
-    var noteBtn = el('button', 'chip chip-note', '批注');
+    var noteBtn = el('button', 'chip chip-note', '批註');
     noteBtn.type = 'button';
-    noteBtn.dataset.tip = '添加批注';
+    noteBtn.dataset.tip = '新增批註';
     actions.appendChild(noteBtn);
     bar.appendChild(title);
     bar.appendChild(badge);
@@ -1126,7 +1126,7 @@
     ifr.setAttribute('referrerpolicy', 'no-referrer');
     view.tabIndex = 0;
     view.setAttribute('role', 'button');
-    view.setAttribute('aria-label', '进入原型 ' + f.title);
+    view.setAttribute('aria-label', '進入原型 ' + f.title);
     view.addEventListener('keydown', function(event) {
       if (event.key === 'Enter') setInteracting(f.id);
     });
@@ -1179,7 +1179,7 @@
     var name = state.titles.get(f.title) > 1 ? f.id.replace(/\.html?$/i, '') : f.title;
     if (rec.title.textContent !== name) rec.title.textContent = name;
     rec.title.title = f.id;
-    rec.ifr.setAttribute('title', '预览：' + f.title);
+    rec.ifr.setAttribute('title', '預覽：' + f.title);
     rec.badge.hidden = !box.anchorId;
     rec.root.classList.toggle('is-anchor', !!box.anchorId);
     rec.root.classList.toggle('is-adopt', f.status === 'adopt');
@@ -1274,15 +1274,15 @@
     f.notes.forEach(function (n) {
       var pin = el('button', 'pin');
       pin.type = 'button';
-      pin.setAttribute('aria-label', '批注');
-      pin.dataset.tip = '批注';
+      pin.setAttribute('aria-label', '批註');
+      pin.dataset.tip = '批註';
       var leader = el('i', 'note-leader');
       var note = el('div', 'note');
       var text = el('p', 'note-text', n.text);
       var tools = el('div', 'note-tools');
-      var edit = el('button', 'note-tool', '编辑');
+      var edit = el('button', 'note-tool', '編輯');
       edit.type = 'button';
-      var del = el('button', 'note-tool', '删除');
+      var del = el('button', 'note-tool', '刪除');
       del.type = 'button';
       tools.appendChild(edit);
       tools.appendChild(del);
@@ -1352,7 +1352,7 @@
     d.body.classList.toggle('is-notes-hidden', state.notesHidden);
     var btn = $('tool-notes');
     if (btn) {
-      var label = state.notesHidden ? '显示批注' : '隐藏批注';
+      var label = state.notesHidden ? '顯示批註' : '隱藏批註';
       btn.setAttribute('aria-pressed', state.notesHidden ? 'true' : 'false');
       btn.setAttribute('aria-label', label);
       btn.dataset.tip = label + '（N）';
@@ -1423,14 +1423,14 @@
 
   function beginPlacing(frameId) {
     if (state.placing === frameId) { endPlacing(); return; }
-    if (find(frameId)?.notes.length >= 100) { toast('每个方案最多添加 100 条批注'); return; }
+    if (find(frameId)?.notes.length >= 100) { toast('每個方案最多新增 100 條批註'); return; }
     if (state.notesHidden) setNotesHidden(false);
     state.placing = frameId;
     selectNote(null, null);
     renderViewer();
     frameEls.forEach(function (rec, id) { rec.root.classList.toggle('is-placing', id === frameId); });
     d.body.classList.add('is-placing');
-    toast('在预览里点一下要批注的位置，按 Esc 取消');
+    toast('在預覽裡點一下要批註的位置，按 Esc 取消');
   }
 
   function endPlacing() {
@@ -1482,7 +1482,7 @@
       button.setAttribute('aria-pressed', String(frame.status === button.dataset.status));
     }
     $('viewer-note').setAttribute('aria-pressed', String(state.placing === frame.id));
-    $('viewer-note').textContent = state.placing === frame.id ? '取消' : '批注';
+    $('viewer-note').textContent = state.placing === frame.id ? '取消' : '批註';
   }
 
   function frameCamera(id) {
@@ -1593,7 +1593,7 @@
     relayout();
     scheduleRender();
     fitAll();
-    toast('已恢复自动布局');
+    toast('已恢復自動版面');
   }
 
   /* -------------------------------- minimap --------------------------------- */
@@ -1655,16 +1655,16 @@
     var title = $('empty-title'), text = $('empty-text');
     var retry = $('empty-retry'), importBtn = $('empty-import');
     if (state.error) {
-      title.textContent = '无法读取画布';
+      title.textContent = '無法讀取畫布';
       text.textContent = state.error;
       retry.hidden = false;
       importBtn.hidden = true;
       box.hidden = false;
     } else if (!state.board.frames.length) {
-      title.textContent = '把 HTML 原型拖到这里';
+      title.textContent = '把 HTML 原型拖到這裡';
       text.textContent = STANDALONE
-        ? '可以一次导入多个版本。评审后，复制反馈给 AI，或导出整张画布。'
-        : '也可以让 AI 把 HTML 写进这个目录，画布会自动更新。';
+        ? '可以一次匯入多個版本。評審後，複製回饋給 AI，或匯出整張畫布。'
+        : '也可以讓 AI 把 HTML 寫進這個目錄，畫布會自動更新。';
       retry.hidden = true;
       importBtn.hidden = false;
       box.hidden = false;
@@ -1705,11 +1705,11 @@
 
   function importFiles(list) {
     return readFiles(list).then(async function (files) {
-      if (!files.length) { toast('没有可导入的 .html 文件'); return; }
+      if (!files.length) { toast('沒有可匯入的 .html 檔案'); return; }
       var usable = files.filter(function (f) {
         return f.html.slice(0, 100).indexOf('html-canvas:standalone') < 0;
       });
-      if (usable.length !== files.length) toast('已跳过导出的快照文件');
+      if (usable.length !== files.length) toast('已跳過匯出的快照檔案');
       if (!usable.length) return;
       if (STANDALONE) { importLocal(usable); return; }
       if (!await saver.flush()) return;
@@ -1717,11 +1717,11 @@
         applyBoard(board);
         fitAll();
         setConn('online');
-        toast('已导入 ' + usable.length + ' 个文件');
+        toast('已匯入 ' + usable.length + ' 個檔案');
       }).catch(function (err) {
-        toast('导入失败：' + (err && err.message ? err.message : '未知错误'));
+        toast('匯入失敗：' + (err && err.message ? err.message : '未知錯誤'));
       });
-    }).catch(function () { toast('读取文件失败'); });
+    }).catch(function () { toast('讀取檔案失敗'); });
   }
 
   function importLocal(files) {
@@ -1753,11 +1753,11 @@
       fitAll();
     }
     var notes = [];
-    if (added) notes.push('已导入 ' + added + ' 个文件');
-    if (skipped) notes.push('跳过 ' + skipped + ' 个同名文件');
-    if (oversized) notes.push(oversized + ' 个超过 8 MiB 单文件上限');
-    if (overBoard) notes.push(overBoard + ' 个超出 64 MiB 画布总上限');
-    toast(notes.length ? notes.join('，') : '没有可导入的文件');
+    if (added) notes.push('已匯入 ' + added + ' 個檔案');
+    if (skipped) notes.push('跳過 ' + skipped + ' 個同名檔案');
+    if (oversized) notes.push(oversized + ' 個超過 8 MiB 單檔案上限');
+    if (overBoard) notes.push(overBoard + ' 個超出 64 MiB 畫布總上限');
+    toast(notes.length ? notes.join('，') : '沒有可匯入的檔案');
   }
 
   function safeFileName(name) {
@@ -1770,7 +1770,7 @@
     const text = reviewText(state.board);
     try {
       await navigator.clipboard.writeText(text);
-      toast('反馈已复制，可以粘贴给 AI');
+      toast('回饋已複製，可以貼上給 AI');
     } catch {
       const field = $('feedback-text');
       field.value = text;
@@ -1795,7 +1795,7 @@
 
   function downloadSnapshot() {
     var html = serializeStandalone(global.__CANVAS_TEMPLATE__, state.board);
-    if (!html) { toast('这个页面没有快照模板，无法导出'); return; }
+    if (!html) { toast('這個頁面沒有快照模板，無法匯出'); return; }
     var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
     var url = URL.createObjectURL(blob);
     var a = el('a');
@@ -1807,7 +1807,7 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
     state.unexported = false;
     renderMode();
-    toast('已请求下载，请保留导出的文件');
+    toast('已請求下載，請保留匯出的檔案');
   }
 
   /* -------------------------------- pointers -------------------------------- */
@@ -2007,7 +2007,7 @@
     if (event.key === 'f' || event.key === '0') fitAll();
     else if (event.key === 'n' || event.key === 'N') {
       setNotesHidden(!state.notesHidden);
-      toast(state.notesHidden ? '已隐藏批注（按 N 恢复）' : '已显示批注');
+      toast(state.notesHidden ? '已隱藏批註（按 N 恢復）' : '已顯示批註');
     } else if (event.key === '1') {
       state.autoFit = false;
       setCamera(zoomAt(state.camera, window.innerWidth / 2, window.innerHeight / 2, 1));
@@ -2077,7 +2077,7 @@
     $('tool-reset').addEventListener('click', resetLayout);
     $('tool-notes').addEventListener('click', function () {
       setNotesHidden(!state.notesHidden);
-      toast(state.notesHidden ? '已隐藏批注（按 N 恢复）' : '已显示批注');
+      toast(state.notesHidden ? '已隱藏批註（按 N 恢復）' : '已顯示批註');
     });
     $('tool-import').addEventListener('click', function () { $('picker').click(); });
     $('tool-export').addEventListener('click', exportBoard);
@@ -2142,7 +2142,7 @@
       fitAll();
       connectEvents();
     }).catch(function (err) {
-      state.error = err && err.message ? err.message : '无法连接本地服务';
+      state.error = err && err.message ? err.message : '無法連線本機服務';
       state.layout = computeLayout([]);
       render();
       connectEvents();
